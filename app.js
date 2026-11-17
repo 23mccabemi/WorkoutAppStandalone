@@ -406,6 +406,7 @@ function vWorkout() {
     </div>` : "";
 
   return wkTop(c) + `<div class="focus">
+    ${liftAnim(e.name)}
     <div class="eyebrow-set">Set ${it.done.length + 1} of ${it.sets}</div>
     <h1 class="exname">${esc(e.name)}</h1>
     <div class="range">${it.min}–${it.max} reps · rest ${fmtRest(it.rest)} after</div>
@@ -430,6 +431,11 @@ function vWorkout() {
   </div>`;
 }
 
+/** The animated stick figure for a lift, or nothing when there isn't one. */
+function liftAnim(name, cls = "") {
+  return window.LiftAnim && LiftAnim.forName(name) ? `<canvas class="lift-anim ${cls}" data-ex="${esc(name)}" aria-hidden="true"></canvas>` : "";
+}
+
 function vRest(c) {
   const it = c.items[c.idx];
   const left = Math.ceil((c.restEnd - Date.now()) / 1000);
@@ -438,6 +444,7 @@ function vRest(c) {
   return wkTop(c, "Resting") + `<div class="focus center rest-page ${over ? "over" : ""}">
     <div class="eyebrow-set">${over ? "Time's up" : "Rest"}</div>
     <div id="bigring" class="bigring"></div>
+    ${liftAnim(EX(it.ex).name, "small")}
     <div class="next-up"><span class="muted">Next:</span> ${esc(EX(it.ex).name)}<br><span class="muted">set ${it.done.length + 1} of ${it.sets}</span></div>
     <div class="aim">${aimText(it)}</div>
     ${last ? `<div class="lastline">${last}</div>` : ""}
