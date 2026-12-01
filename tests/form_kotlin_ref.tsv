@@ -1,0 +1,128 @@
+gk_squat	Back Squat	SQUAT	ANGLED	1	1	100	-	-	-
+gk_squat_2	Back Squat	SQUAT	ANGLED	4	4	100	3	-	-
+gk_deadlift	Deadlift	HINGE	ANGLED	1	2	100	-	-	-
+gk_deadlift_3	Deadlift	HINGE	SIDE	2	2	100	-	-	-
+eb_squat_1	Bodyweight Squat	SQUAT	SIDE	3	3	100	-	-	-
+eb_squat_2	Bodyweight Squat	SQUAT	SIDE	5	5	100	3	-	-
+eb_squat_3	Bodyweight Squat	SQUAT	SIDE	3	3	100	-	-	-
+eb_lunge_1	Split Squat	LUNGE	SIDE	2	2	100	-	-	-
+eb_lunge_2	Walking Lunge	LUNGE	ANGLED	4	4	100	3	-	-
+eb_lunge_3	Reverse Lunge	LUNGE	FRONT	5	5	100	3	-	-
+eb_curl_1	Dumbbell Curl	CURL	ANGLED	6	6	100	1	-	-
+eb_curl_2	Dumbbell Curl	CURL	FRONT	10	10	100	3	-	-
+eb_pullup_1	Pull-Up	PULL_VERTICAL	FRONT	9	9	100	3	-	-
+eb_pullup_2	Pull-Up	PULL_VERTICAL	FRONT	3	3	88	-	KIPPING×3(s2)	-
+eb_pullup_3	Pull-Up	PULL_VERTICAL	FRONT	6	6	100	3	-	-
+eb_pushup_1	Push-Up	PUSH_UP	ANGLED	6	6	100	0	-	Move to the middle of the frame.
+eb_pushup_2	Push-Up	PUSH_UP	ANGLED	4	4	100	1	-	-
+eb_pushup_3	Push-Up	PUSH_UP	SIDE	5	5	100	3	-	Move to the middle of the frame.
+as_ohp_Back	Seated Dumbbell Shoulder Press	PRESS_OVERHEAD	FRONT	3	3	100	-	-	-
+as_ohp_Front	Seated Dumbbell Shoulder Press	PRESS_OVERHEAD	FRONT	3	3	100	-	-	-
+as_ohp_vedio_14	Flat Barbell Bench Press	PRESS_HORIZONTAL	SIDE	3	4	86	-	BENCH_ROM×1(s2),ROM_VARIES×1(s1)	-
+ah_dumbbell	Dumbbell Curl	CURL	FRONT	19	19	100	3	-	-
+es_lateral	Dumbbell Lateral Raise	RAISE_LATERAL	FRONT	8	8	100	3	-	-
+ez_deadlift	Deadlift	HINGE	SIDE	1	1	80	-	ROUNDING×1(s3)	-
+gk_squat_3	Bodyweight Squat	SQUAT	FRONT	11	11	100	3	-	-
+dn_squat	Bodyweight Squat	SQUAT	SIDE	3	3	100	-	-	-
+hj_squat	Bodyweight Squat	SQUAT	SIDE	12	12	100	2	-	-
+hj_squat1	Bodyweight Squat	SQUAT	SIDE	5	4	100	2	-	-
+hj_pushup	Push-Up	PUSH_UP	SIDE	11	11	100	1	-	-
+hj_pullup	Pull-Up	PULL_VERTICAL	FRONT	5	5	100	0	-	-
+kb_ex	Dumbbell Curl	CURL	FRONT	3	3	100	-	-	-
+lc_pushup_h	Push-Up	PUSH_UP	SIDE	9	8	100	3	-	-
+mk_a	Push-Up	PUSH_UP	SIDE	20	19	95	3	ARM_LOCKOUT×10(s1)	-
+ml_squat	Bodyweight Squat	SQUAT	SIDE	5	5	100	3	-	-
+rr_shoulder_press_form	Seated Dumbbell Shoulder Press	PRESS_OVERHEAD	ANGLED	3	4	100	-	-	-
+rr_curl_form	Dumbbell Curl	CURL	FRONT	3	3	100	-	-	-
+rr_squat_form	Bodyweight Squat	SQUAT	FRONT	3	3	100	-	-	-
+rr_push_up_form	Push-Up	PUSH_UP	ANGLED	3	3	100	-	-	-
+nq_lunge_demo	Forward Lunge	LUNGE	SIDE	5	5	91	0	TORSO_LEAN×2(s2)	-
+ml_pullup	Pull-Up	PULL_VERTICAL	FRONT	18	18	100	3	-	-
+ml_pushup	Push-Up	PUSH_UP	SIDE	11	11	100	3	-	-
+pv_squat	Bodyweight Squat	SQUAT	SIDE	5	5	100	2	-	-
+rk_c	Deadlift	HINGE	SIDE	1	1	100	-	-	-
+sg_mistake2	Deadlift	HINGE	SIDE	2	2	79	-	LOCKOUT×2(s2),HIPS_FIRST×1(s2)	-
+sg_mistake3	Deadlift	HINGE	SIDE	2	2	88	-	LEAN_BACK×2(s2)	-
+sg_mistake5	Deadlift	HINGE	SIDE	0	0	100	-	-	-
+sg_mistake6	Deadlift	HINGE	SIDE	1	1	100	-	-	-
+sg_mistake7	Deadlift	HINGE	SIDE	1	1	88	-	LEAN_BACK×1(s2)	-
+wz_row	Barbell Row	ROW	FRONT	2	2	100	-	-	-
+ram_lateral	Dumbbell Lateral Raise	RAISE_LATERAL	FRONT	12	12	100	3	-	-
+nq2_bench	Flat Barbell Bench Press	PRESS_HORIZONTAL	SIDE	4	5	100	2	-	-
+nq2_curl	Dumbbell Curl	CURL	SIDE	5	5	100	2	-	-
+nq2_squat	Back Squat	SQUAT	SIDE	5	5	100	3	-	-
+ch_squat	Bodyweight Squat	SQUAT	SIDE	4	4	100	3	-	-
+real_rm_lateral	Dumbbell Lateral Raise	RAISE_LATERAL	FRONT	11	11	100	3	-	-
+real_rm_curl	Dumbbell Curl	CURL	FRONT	3	3	100	-	-	-
+real_ib_curl	Dumbbell Curl	CURL	ANGLED	6	6	100	1	-	-
+real_ak_ezcurl	EZ-Bar Curl	CURL	FRONT	7	7	100	3	-	-
+real_dm_curl_seated	Dumbbell Curl	CURL	ANGLED	4	4	100	3	-	Step back, you're cut off at the bottom.
+real_ib_pushdown	Triceps Pushdown	UNKNOWN	ANGLED	6	6	100	3	-	Step back, your feet are cut off.
+real_ib_lunge_side	Walking Lunge	LUNGE	SIDE	2	2	100	-	-	-
+real_ib_lunge_angled	Walking Lunge	LUNGE	ANGLED	3	3	100	-	-	-
+real_ib_lunge_front	Walking Lunge	LUNGE	FRONT	5	5	100	3	-	-
+real_ib_chinup	Weighted Pull-Up	PULL_VERTICAL	FRONT	9	9	100	3	-	-
+real_cl_ohp_air	Standing Overhead Press	PRESS_OVERHEAD	FRONT	5	5	100	3	-	-
+real_ak_ohp	Standing Overhead Press	PRESS_OVERHEAD	FRONT	6	6	100	3	-	-
+real_jg_bench_headend	Flat Barbell Bench Press	PRESS_HORIZONTAL	FRONT	2	2	100	-	-	-
+real_jg_incline_bb	Incline Barbell Bench Press	PRESS_HORIZONTAL	FRONT	3	3	100	-	-	-
+real_dm_incline_bb	Incline Barbell Bench Press	PRESS_HORIZONTAL	SIDE	4	4	100	3	-	-
+real_nj_incline_db	Incline Dumbbell Press	PRESS_HORIZONTAL	FRONT	4	6	96	0	ELBOW_FLARE×1(s1)	-
+real_nj_incline_db_above	Incline Dumbbell Press	PRESS_HORIZONTAL	FRONT	3	3	100	-	-	-
+real_nj_deadlift	Deadlift	HINGE	ANGLED	1	1	100	-	-	-
+real_nj_deadlift_front	Deadlift	HINGE	FRONT	1	1	100	-	-	-
+real_tj_rdl_side	Romanian Deadlift	HINGE	SIDE	1	1	100	-	-	-
+real_tj_rdl_front	Romanian Deadlift	HINGE	FRONT	0	0	100	-	-	-
+real_kt_squat45	Back Squat	SQUAT	SIDE	1	1	100	-	-	-
+real_dm_legpress	Leg Press	SQUAT	SIDE	8	8	100	1	-	-
+gif_hack_squat_0	Hack Squat	SQUAT	ANGLED	5	5	100	3	-	-
+gif_leg_press_0	Leg Press	SQUAT	SIDE	9	6	94	0	DEPTH_VARIES×1(s1)	-
+gif_leg_press_1	Leg Press	SQUAT	ANGLED	3	2	94	-	DEPTH_VARIES×1(s1)	-
+gif_seated_leg_curl_0	Seated Leg Curl	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_lying_leg_curl_0	Lying Leg Curl	UNKNOWN	SIDE	6	6	100	0	-	-
+gif_leg_extension_0	Leg Extension	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_standing_calf_raise_0	Standing Calf Raise	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_standing_calf_raise_1	Standing Calf Raise	UNKNOWN	SIDE	6	6	100	3	-	-
+gif_seated_calf_raise_0	Seated Calf Raise	UNKNOWN	SIDE	6	6	100	3	-	-
+gif_romanian_deadlift_0	Romanian Deadlift	HINGE	ANGLED	0	0	100	-	-	-
+gif_romanian_deadlift_1	Romanian Deadlift	HINGE	SIDE	6	6	100	3	-	-
+gif_trap_bar_deadlift_0	Trap Bar Deadlift	HINGE	ANGLED	6	6	100	3	-	-
+gif_back_squat_0	Back Squat	SQUAT	ANGLED	5	5	100	0	-	-
+gif_back_squat_1	Back Squat	SQUAT	SIDE	5	5	100	1	-	-
+gif_back_squat_2	Back Squat	SQUAT	FRONT	5	5	100	0	-	-
+gif_bulgarian_split_squat_0	Bulgarian Split Squat	LUNGE	ANGLED	6	6	100	2	-	-
+gif_walking_lunge_0	Walking Lunge	LUNGE	SIDE	11	11	100	0	-	-
+gif_back_extension_0	Back Extension	HINGE	SIDE	5	5	100	3	-	-
+gif_flat_barbell_bench_press_0	Flat Barbell Bench Press	PRESS_HORIZONTAL	FRONT	4	4	100	0	-	-
+gif_incline_dumbbell_press_0	Incline Dumbbell Press	PRESS_HORIZONTAL	FRONT	5	6	96	3	UNEVEN×1(s1)	-
+gif_flat_dumbbell_press_0	Flat Dumbbell Press	PRESS_HORIZONTAL	ANGLED	0	0	100	-	-	-
+gif_machine_chest_press_0	Machine Chest Press	PRESS_HORIZONTAL	FRONT	6	6	100	3	-	-
+gif_cable_fly_0	Cable Fly	UNKNOWN	FRONT	9	8	100	0	-	-
+gif_cable_fly_1	Cable Fly	UNKNOWN	ANGLED	6	6	100	2	-	-
+gif_pec_deck_0	Pec Deck	UNKNOWN	FRONT	6	6	100	3	-	-
+gif_lowtohigh_cable_fly_0	Low-to-High Cable Fly	UNKNOWN	ANGLED	6	6	100	1	-	-
+gif_weighted_dip_0	Weighted Dip	PRESS_HORIZONTAL	ANGLED	6	6	100	3	-	-
+gif_lat_pulldown_0	Lat Pulldown	PULL_VERTICAL	ANGLED	6	6	100	1	-	-
+gif_lat_pulldown_1	Lat Pulldown	PULL_VERTICAL	ANGLED	2	0	100	-	-	-
+gif_weighted_pullup_0	Weighted Pull-Up	PULL_VERTICAL	ANGLED	6	6	100	3	-	-
+gif_neutralgrip_pullup_0	Neutral-Grip Pull-Up	PULL_VERTICAL	ANGLED	6	6	100	1	-	-
+gif_chestsupported_row_0	Chest-Supported Row	ROW	ANGLED	6	6	100	0	-	-
+gif_singlearm_cable_row_0	Single-Arm Cable Row	ROW	SIDE	6	6	100	3	-	-
+gif_seated_dumbbell_shoulder_press_0	Seated Dumbbell Shoulder Press	PRESS_OVERHEAD	ANGLED	6	6	100	3	-	-
+gif_standing_overhead_press_0	Standing Overhead Press	PRESS_OVERHEAD	FRONT	6	6	100	3	-	-
+gif_dumbbell_lateral_raise_0	Dumbbell Lateral Raise	RAISE_LATERAL	ANGLED	6	6	100	1	-	-
+gif_cable_lateral_raise_0	Cable Lateral Raise	RAISE_LATERAL	ANGLED	6	6	100	1	-	-
+gif_reverse_pec_deck_0	Reverse Pec Deck	UNKNOWN	ANGLED	6	6	100	1	-	-
+gif_reverse_pec_deck_1	Reverse Pec Deck	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_face_pull_0	Face Pull	ROW	ANGLED	6	6	100	1	-	-
+gif_face_pull_1	Face Pull	ROW	ANGLED	11	11	89	0	ROW_TOP×9(s2)	-
+gif_triceps_pushdown_0	Triceps Pushdown	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_triceps_pushdown_1	Triceps Pushdown	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_overhead_cable_triceps_extension_0	Overhead Cable Triceps Extension	UNKNOWN	ANGLED	6	6	100	0	-	-
+gif_incline_dumbbell_curl_0	Incline Dumbbell Curl	CURL	FRONT	5	6	100	3	-	-
+gif_hammer_curl_0	Hammer Curl	CURL	ANGLED	6	6	100	0	-	-
+gif_dumbbell_curl_0	Dumbbell Curl	CURL	ANGLED	6	6	100	3	-	-
+gif_dumbbell_shrug_0	Dumbbell Shrug	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_hanging_leg_raise_0	Hanging Leg Raise	UNKNOWN	ANGLED	6	6	100	3	-	-
+gif_ab_crunch_machine_0	Ab Crunch Machine	UNKNOWN	ANGLED	6	5	100	2	-	-
+gif_ab_crunch_machine_1	Ab Crunch Machine	UNKNOWN	SIDE	3	4	100	-	-	-
