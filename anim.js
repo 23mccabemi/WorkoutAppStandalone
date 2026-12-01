@@ -521,7 +521,10 @@
     if (list.length) {
       if (!colors) {
         const cs = getComputedStyle(document.documentElement);
-        colors = { body: cs.getPropertyValue("--text").trim() || "#e9f5dc", gear: cs.getPropertyValue("--muted").trim() || "#96b29c" };
+        colors = {
+          body: cs.getPropertyValue("--anim-body").trim() || cs.getPropertyValue("--text").trim() || "#B49CFF",
+          gear: cs.getPropertyValue("--anim-gear").trim() || cs.getPropertyValue("--muted").trim() || "#949CAD",
+        };
       }
       const t = phase(now);
       list.forEach((cv) => {
