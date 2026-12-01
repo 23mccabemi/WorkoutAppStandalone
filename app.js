@@ -389,12 +389,10 @@ function wkTop(c, label) {
 function setDots(it) {
   return `<span class="sdots" aria-hidden="true">${Array.from({ length: it.sets }, (_, i) => `<i class="${i < it.done.length ? "d" : i === it.done.length ? "c" : ""}"></i>`).join("")}</span>`;
 }
-const formOn = (it) => !!(S.formOn && S.formOn[it.ex]);
 function formPill(it) {
-  const on = formOn(it);
-  return `<button class="fpill ${on ? "on" : ""}" data-a="formToggle" aria-pressed="${on}" aria-label="Form check ${on ? "on" : "off"} for this lift">${CAM}Form check</button>`;
+  // The only way into the form check: tapping this opens the camera for this set.
+  return `<button class="fpill" data-a="formCheck" aria-label="Check form on this set">${CAM}Form check</button>`;
 }
-const checkFormBtn = (it) => formOn(it) ? `<button class="btn teal wide" data-a="formCheck">${CAM}Check form</button>` : "";
 
 function vWorkout() {
   const c = S.cur;
@@ -445,7 +443,6 @@ function vWorkout() {
     </div>
     ${plate}
     <button class="btn filled wide huge" data-a="doneSet">Set done ✓</button>
-    ${checkFormBtn(it)}
     ${doneRow}
     <div class="row3">
       <button class="btn tonal-btn" data-a="skipSet">Skip set</button>
@@ -476,7 +473,6 @@ function vRest(c) {
     ${last ? `<div class="lastline">${last}</div>` : ""}
     ${over ? `<button class="btn filled wide huge" data-a="restSkip">Start set ${it.done.length + 1}</button>`
       : `<div class="row3"><button class="btn tonal-btn" data-a="restAdd" data-s="-15">−15s</button><button class="btn tonal-btn" data-a="restAdd" data-s="30">+30s</button><button class="btn filled" data-a="restSkip">Skip rest</button></div>`}
-    ${checkFormBtn(it)}
     ${nextBlip(c)}
   </div>`;
 }
@@ -913,13 +909,6 @@ const ACT = {
   addSet: () => { curItem().sets++; save(); render(); },
   skip: () => { curItem().skipped = true; advance(); S.cur.restEnd = null; save(); render(); },
   unskip: (d) => { S.cur.items[+d.i].skipped = false; save(); render(); if ($('#sheet').classList.contains('open')) queueSheet(); },
-  formToggle: () => {
-    const it = curItem(), on = !formOn(it);
-    S.formOn = S.formOn || {};
-    if (on) S.formOn[it.ex] = true; else delete S.formOn[it.ex];
-    save(); render();
-    toast(on ? "Form check on for this lift. Tap Check form when the phone is set up." : "Form check off for this lift");
-  },
   formCheck: () => {
     const c = S.cur, it = curItem(), setNo = it.done.length + 1;
     FormCam.open({

@@ -1,6 +1,6 @@
 // Offline support: serve the app from the cache, and fetch a fresh copy in the background
 // so updates show up the next time BigMike is opened.
-const CACHE = "bigmike-v12";
+const CACHE = "bigmike-v13";
 const FILES = ["./", "index.html", "app.js", "program.js", "anim.js", "form.js", "formcam.js", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 // The form check's pose library and model come from these hosts the first time it opens, then from this cache.
 // The URLs carry fixed versions, so a cached copy never goes stale; this cache is kept across app updates.

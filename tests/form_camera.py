@@ -66,10 +66,8 @@ async def run(p, clip, ex, truth, how):
         await pg.click("[data-a=start]"); await pg.click("[data-e=normal]")
         await pg.click(".wk-top [data-a=queue]")
         await pg.click(f"#queueList li:has-text('{ex}') [data-a=doNow]")
-        await pg.click("[data-a=formToggle]")
-        await pg.wait_for_timeout(300)
         await pg.screenshot(path=f"{SHOTS}/05_set_form_on.png")
-        await pg.click("[data-a=formCheck]")
+        await pg.click(".fpill[data-a=formCheck]")
     else:
         await pg.evaluate(f"FormCam.open({{exercise: {json.dumps(ex)}, onUse: () => 'ok'}})")
     t0 = time.time()
