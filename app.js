@@ -151,12 +151,13 @@ function warmups(it) {
   return list.map(([p, r]) => ({ w: round(w * p), r })).filter((s) => s.w > 0 && s.w < w);
 }
 
+/** Plate math for a barbell weight, Clyde's line: "Each side: 45 + 10". */
 function plates(w) {
   let side = (w - S.settings.bar) / 2;
-  if (side <= 0) return "just the bar";
+  if (side <= 0) return "Just the bar";
   const out = [];
   for (const p of [45, 35, 25, 10, 5, 2.5]) while (side >= p - 0.01) { out.push(p); side -= p; }
-  return out.length ? out.join(" + ") + " per side" + (side > 0.1 ? " (not exact)" : "") : "just the bar";
+  return out.length ? "Each side: " + out.join(" + ") + (side > 0.1 ? " (not exact)" : "") : "Just the bar";
 }
 
 // ---------------- protein & sleep ----------------
@@ -353,6 +354,8 @@ function normalizeOrder() {
   const fp = firstPending();
   if (fp >= 0 && fp !== c.idx) { c.items.splice(c.idx, 1); c.items.splice(fp, 0, it); c.idx = fp; }
 }
+const CAM = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.5l1.6-2.2h5.8L16.5 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="12.8" r="3.6"/></svg>`;
+const reps = (n) => `${n} rep${n === 1 ? "" : "s"}`;
 function aimText(it) {
   const e = EX(it.ex), w = num(it.w);
   const wTxt = w == null ? "Pick a weight" : e.assisted ? `${fmtW(w)} lb assist` : e.equip === "bodyweight" && !w ? "Bodyweight" : `${fmtW(w)} lb${e.equip === "dumbbell" ? " each" : ""}`;
@@ -367,14 +370,31 @@ function nextBlip(c) {
   if (!rest.length) return `<button class="blip" data-a="queue"><span class="muted">Last lift of the day</span>${CHEV}</button>`;
   return `<button class="blip" data-a="queue"><span><span class="muted">Up next:</span> ${esc(EX(rest[0].ex).name)}${rest.length > 1 ? `<span class="muted"> +${rest.length - 1}</span>` : ""}</span>${CHEV}</button>`;
 }
+/** One bar per lift (from Clyde): how far through today's lifts, the one up now in orange. */
+function strip(c) {
+  return `<div class="strip" aria-hidden="true">${c.items.map((it, i) => {
+    const f = !pending(it) && !it.skipped ? 1 : it.sets ? Math.min(1, it.done.length / it.sets) : 0;
+    return `<i class="${i === c.idx && pending(it) ? "now" : ""}"><b style="width:${Math.round(f * 100)}%"></b></i>`;
+  }).join("")}</div>`;
+}
 function wkTop(c, label) {
   const done = c.items.filter((i) => !pending(i)).length;
   return `<div class="wk-top">
     <button class="btn text small danger" data-a="finish">End</button>
     <div class="wk-title"><b>${esc(c.dayName)}</b><span>${label || `${done} of ${c.items.length} lifts done`}</span></div>
     <button class="btn text small" data-a="queue"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Queue</button>
-  </div>`;
+  </div>${strip(c)}`;
 }
+/** One dot per set (from Clyde): done filled, the one up now ringed. */
+function setDots(it) {
+  return `<span class="sdots" aria-hidden="true">${Array.from({ length: it.sets }, (_, i) => `<i class="${i < it.done.length ? "d" : i === it.done.length ? "c" : ""}"></i>`).join("")}</span>`;
+}
+const formOn = (it) => !!(S.formOn && S.formOn[it.ex]);
+function formPill(it) {
+  const on = formOn(it);
+  return `<button class="fpill ${on ? "on" : ""}" data-a="formToggle" aria-pressed="${on}" aria-label="Form check ${on ? "on" : "off"} for this lift">${CAM}Form check</button>`;
+}
+const checkFormBtn = (it) => formOn(it) ? `<button class="btn teal wide" data-a="formCheck">${CAM}Check form</button>` : "";
 
 function vWorkout() {
   const c = S.cur;
@@ -389,13 +409,16 @@ function vWorkout() {
   if (c.deload) hint = "Lighter week: stop with 3 or more reps left in the tank.";
   else if (it.bumped) hint = `Strong set, so ${e.assisted ? "the assist dropped" : "the weight went up"} for the rest.`;
   else if (sg.kind === "first") hint = e.equip === "bodyweight" ? "Log 0, or the plate you hold." : `First time: pick a weight you could do about ${it.max} times with good form.`;
-  else if (sg.kind === "up") hint = (sg.why === "over" ? `You got ${sg.best} reps last time, past the top of the range` : `You hit ${it.max} on every set last time`) +
-    `, so ${e.assisted ? "less assist" : "it's up " + incOf(it.ex) * (sg.steps || 1) + " lb"}.`;
+  // Clyde's one-line reason: the change first, then why.
+  else if (sg.kind === "up") hint = (e.assisted ? "Less assist: " : `Up ${incOf(it.ex) * (sg.steps || 1)} lb: `) +
+    (sg.why === "over" ? `you got ${sg.best} reps last time, past the top of the ${it.min}–${it.max} range.` : `you hit ${it.max} on every set last time.`);
   else if (sg.kind === "down") hint = `${e.assisted ? "More assist" : "A bit lighter"} so you land in the range.`;
+  const fp = it.formPending;
+  const formHint = fp && fp.setNo === it.done.length + 1 ? (fp.perLeg ? `Form check counted ${fp.counted} reps: ${fp.reps} per leg filled in.` : `Form check counted ${reps(fp.reps)}. They're filled in.`) : "";
   const last = lastText(it);
   const wu = it.done.length === 0 ? warmups(it) : [];
   const wLabel = e.assisted ? "lb assist" : e.equip === "dumbbell" ? "lb each" : "lb";
-  const plate = e.equip === "barbell" && num(it.w) ? `<div class="muted small center">${plates(num(it.w))}</div>` : "";
+  const plate = e.equip === "barbell" && num(it.w) ? `<div class="plates" id="plates">${plates(num(it.w))}</div>` : "";
   const doneRow = it.done.length ? `<div class="donesets">${it.done.map((s, i) => `<button data-a="editSet" data-i="${i}">✓ ${fmtW(s.w)}×${s.r}</button>`).join("")}</div>` : "";
   const h = e.howto;
   const how = h ? `<div class="howto ${ui.howOpen ? "open" : ""}">
@@ -407,19 +430,22 @@ function vWorkout() {
 
   return wkTop(c) + `<div class="focus">
     ${liftAnim(e.name)}
-    <div class="eyebrow-set">Set ${it.done.length + 1} of ${it.sets}</div>
+    <div class="setrow"><div class="eyebrow-set">Set ${it.done.length + 1} of ${it.sets} ${setDots(it)}</div>${formPill(it)}</div>
     <h1 class="exname">${esc(e.name)}</h1>
     <div class="range">${it.min}–${it.max} reps · rest ${fmtRest(it.rest)} after</div>
     <div class="rir">Stop with 1 to 2 reps left. More in the tank? Keep going and log every rep: extra reps move the weight up.</div>
     ${last ? `<div class="lastline">${last}</div>` : ""}
     ${hint ? `<div class="hint">${hint}</div>` : ""}
-    ${wu.length ? `<div class="warm"><span class="muted small">Warm up:</span> ${wu.map((s, i) => `<button class="chip tiny ${it.wu?.[i] ? "on" : ""}" data-a="wu" data-i="${i}">${fmtW(s.w)}×${s.r}</button>`).join("")}</div>` : ""}
+    ${formHint ? `<div class="hint teal">${formHint}</div>` : ""}
+    ${wu.length ? `<div class="warm"><div class="eye">Warm-up first</div>
+      <div class="warmrow">${wu.map((s, i) => (i ? '<span class="arr">→</span>' : "") + `<button class="wu ${it.wu?.[i] ? "on" : ""}" data-a="wu" data-i="${i}" aria-label="Warm-up ${fmtW(s.w)} by ${s.r}, tap when done">${fmtW(s.w)} × ${s.r}</button>`).join("")}</div></div>` : ""}
     <div class="big-inputs">
       <div><div class="lbl">Weight</div>${stepper("w", it.w, wLabel)}</div>
       <div><div class="lbl">Reps</div>${stepper("r", it.r, "reps")}</div>
     </div>
     ${plate}
     <button class="btn filled wide huge" data-a="doneSet">Set done ✓</button>
+    ${checkFormBtn(it)}
     ${doneRow}
     <div class="row3">
       <button class="btn tonal-btn" data-a="skipSet">Skip set</button>
@@ -445,11 +471,12 @@ function vRest(c) {
     <div class="eyebrow-set">${over ? "Time's up" : "Rest"}</div>
     <div id="bigring" class="bigring"></div>
     ${liftAnim(EX(it.ex).name, "small")}
-    <div class="next-up"><span class="muted">Next:</span> ${esc(EX(it.ex).name)}<br><span class="muted">set ${it.done.length + 1} of ${it.sets}</span></div>
+    <div class="next-up"><span class="muted">Next:</span> ${esc(EX(it.ex).name)}<br><span class="muted">set ${it.done.length + 1} of ${it.sets}</span> ${setDots(it)}</div>
     <div class="aim">${aimText(it)}</div>
     ${last ? `<div class="lastline">${last}</div>` : ""}
     ${over ? `<button class="btn filled wide huge" data-a="restSkip">Start set ${it.done.length + 1}</button>`
       : `<div class="row3"><button class="btn tonal-btn" data-a="restAdd" data-s="-15">−15s</button><button class="btn tonal-btn" data-a="restAdd" data-s="30">+30s</button><button class="btn filled" data-a="restSkip">Skip rest</button></div>`}
+    ${checkFormBtn(it)}
     ${nextBlip(c)}
   </div>`;
 }
@@ -530,10 +557,11 @@ function vPlanDay(di) {
   const rows = d.items.map((it, i) => `<li data-i="${i}">
       <span class="handle" aria-label="Drag to reorder"><svg viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg></span>
       <button class="list-row" data-a="editItem" data-i="${i}"><span class="grow"><span class="t">${esc(EX(it.ex).name)}</span><span class="muted small">${it.sets} × ${it.min}–${it.max} reps · rest ${fmtRest(it.rest)}</span></span>${CHEV}</button>
+      <button class="cam-btn" data-a="practiceForm" data-ex="${it.ex}" aria-label="Check form on ${esc(EX(it.ex).name)}">${CAM}</button>
     </li>`).join("");
   return `<button class="back" data-a="closeDay"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Plan</button>
   <header class="page-head"><div><h1>${esc(d.name)}</h1><p class="sub">${esc(focusOf(d))} · ~${minutesOf(d)} min</p></div></header>
-  <p class="hint-line">Hold <svg class="inline" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg> and drag to reorder. Tap a lift to change it.</p>
+  <p class="hint-line">Hold <svg class="inline" viewBox="0 0 24 24"><path d="M5 9h14M5 15h14"/></svg> and drag to reorder. Tap a lift to change it, or the camera to practice a form check (nothing is logged).</p>
   <div class="card list"><ul id="dragList">${rows}</ul></div>
   <button class="btn tonal-btn wide" data-a="addEx">+ Add exercise</button>
   ${di === ni ? "" : `<button class="btn outline wide" data-a="pickDay" data-i="${di}">Make this next up</button>`}
@@ -631,7 +659,7 @@ function vSettings() {
   </div>
   <div class="card"><h3>Rest timer</h3>
     <div class="row between"><span>Beep when rest is over</span><button class="toggle ${S.settings.sound ? "on" : ""}" data-a="sound" aria-label="Sound"><i></i></button></div>
-    <p class="muted small">The screen also flashes green. The timer only alerts while BigMike is open, so it keeps the screen awake during a workout. Your phone's silent switch can mute the beep.</p>
+    <p class="muted small">The screen also flashes. The timer only alerts while BigMike is open, so it keeps the screen awake during a workout. Your phone's silent switch can mute the beep.</p>
   </div>
   <div class="card"><h3>Lighter weeks</h3><p class="muted small">You're in week ${(((cycleWeek() % 6) + 6) % 6) + 1} of 6. Week 6 is lighter.</p>
     <div class="row gap"><button class="btn tonal-btn small" data-a="deloadNow">Lighter week now</button><button class="btn outline small" data-a="skipDeload">Restart at week 1</button></div></div>
@@ -639,7 +667,7 @@ function vSettings() {
     <p class="muted small">${S.lastBackup ? "Last backup " + new Date(S.lastBackup).toLocaleDateString() : "No backup yet"}. Save it to Files or send it to yourself.</p>
     <div class="row gap"><button class="btn tonal-btn small" data-a="export">Save backup</button><label class="btn outline small">Restore<input type="file" accept="application/json,.json" id="importFile" hidden></label></div>
   </div>
-  <div class="card"><h3>About</h3><p class="muted small">BigMike v1. Your data stays on this phone; nothing is sent anywhere.</p>
+  <div class="card"><h3>About</h3><p class="muted small">BigMike v1. Your data stays on this phone; nothing is sent anywhere. Form check runs on the phone and never saves or uploads video.</p>
     <button class="btn text small danger" data-a="wipe">Erase everything</button></div>`;
 }
 
@@ -654,7 +682,8 @@ function howtoSheet(id) {
     <h4>Do it</h4><ol>${h.steps.map((s) => `<li>${esc(s)}</li>`).join("")}</ol>
     <h4>Key cue</h4><p>${esc(h.cue)}</p>
     <h4>Common mistake</h4><p>${esc(h.mistake)}</p>
-    <a class="btn tonal-btn wide" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Watch a demo</a>`);
+    <a class="btn tonal-btn wide" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">Watch a demo</a>
+    <button class="btn outline wide" data-a="practiceForm" data-ex="${id}"><span class="cam-ico" style="color:var(--teal);display:inline-flex">${CAM}</span>Practice a form check</button>`);
 }
 
 function pickSheet(title, current, onPick) {
@@ -747,9 +776,9 @@ function tick() {
   if (over && !ui.restFired) { ui.restFired = true; restDone(); render(); return; }
   const el = $("#bigring");
   if (!el) return;
-  const frac = over ? 1 : 1 - left / (c.restTotal || 90);
+  const frac = over ? 1 : Math.min(1, left / Math.max(c.restTotal || 90, left));
   const mm = Math.floor(Math.max(0, left) / 60), ss = String(Math.max(0, left) % 60).padStart(2, "0");
-  el.innerHTML = ring(frac, 230, 14, over ? "var(--warn)" : "var(--accent)", `<b class="rtime">${mm}:${ss}</b>`);
+  el.innerHTML = ring(frac, 210, 11, over ? "var(--warn)" : "var(--accent)", `<b class="rtime">${mm}:${ss}</b>`);
 }
 setInterval(tick, 250);
 
@@ -776,18 +805,23 @@ function nextIndex() {
 }
 function advance() { const n = nextIndex(); if (n >= 0) S.cur.idx = n; }
 
-function startWorkout(energy) {
-  const day = S.plan[S.next % S.plan.length], dl = isDeload();
-  const items = day.items.map((it) => {
+/** A day's lifts as workout items, with today's target for each. */
+function buildItems(day, energy, dl) {
+  return day.items.map((it) => {
     let sets = it.sets;
     if (dl) sets = Math.max(1, Math.ceil(sets / 2));
     else if (energy === "low") sets = Math.max(2, sets - 1);
     const sg = suggest(it);
     return { ...clone(it), sets, done: [], skipped: false, w: sg.w, r: dl ? it.min : sg.r, sg, wu: [] };
   });
+}
+function startWorkout(energy) {
+  const day = S.plan[S.next % S.plan.length], dl = isDeload();
+  const items = buildItems(day, energy, dl);
   S.cur = { dayId: day.id, dayName: day.name, start: Date.now(), energy, deload: dl, items, idx: 0, restEnd: null, restTotal: 0 };
   save(); closeSheet(); keepAwake(); window.scrollTo(0, 0); render();
 }
+
 
 const ACT = {
   go: (d) => { if (d.v === "plan") ui.planOpen = null; view = d.v; closeSheet(); window.scrollTo(0, 0); render(); },
@@ -837,7 +871,12 @@ const ACT = {
     const w = num(it.w), r = num(it.r);
     if (w == null) return toast("Enter the weight first");
     if (!r) return toast("Enter your reps");
-    it.done.push({ w, r });
+    const set = { w, r };
+    // Reps left from the form check go on the set it was for (the question on the rest screen can change it).
+    const fp = it.formPending;
+    if (fp && fp.setNo === it.done.length + 1 && fp.rir != null) set.rir = Math.min(3, fp.rir);
+    it.formPending = null;
+    it.done.push(set);
     let note = "";
     if (it.done.length < it.sets) {
       if (r >= it.max + 2 && !c.deload) {
@@ -874,6 +913,30 @@ const ACT = {
   addSet: () => { curItem().sets++; save(); render(); },
   skip: () => { curItem().skipped = true; advance(); S.cur.restEnd = null; save(); render(); },
   unskip: (d) => { S.cur.items[+d.i].skipped = false; save(); render(); if ($('#sheet').classList.contains('open')) queueSheet(); },
+  formToggle: () => {
+    const it = curItem(), on = !formOn(it);
+    S.formOn = S.formOn || {};
+    if (on) S.formOn[it.ex] = true; else delete S.formOn[it.ex];
+    save(); render();
+    toast(on ? "Form check on for this lift. Tap Check form when the phone is set up." : "Form check off for this lift");
+  },
+  formCheck: () => {
+    const c = S.cur, it = curItem(), setNo = it.done.length + 1;
+    FormCam.open({
+      exercise: EX(it.ex).name,
+      onUse: (rep) => {
+        // the set may have moved on while the camera was open
+        if (S.cur !== c || !c.items.includes(it) || it.done.length + 1 !== setNo) return "That set was already logged.";
+        const perLeg = BMForm.perLeg(EX(it.ex).name);
+        const n = perLeg ? Math.max(1, Math.floor(rep.reps / 2)) : rep.reps;
+        it.r = n;
+        it.formPending = { setNo, reps: n, counted: rep.reps, perLeg, rir: rep.estRir ?? null, at: Date.now() };
+        save(); render();
+        return perLeg ? `${rep.reps} reps counted, ${n} per leg filled in.` : `${reps(n)} filled in. Log the set when you're ready.`;
+      },
+    });
+  },
+  practiceForm: (d) => { closeSheet(); FormCam.open({ exercise: EX(d.ex).name, practice: true }); },
   later: () => {
     const c = S.cur, it = curItem();
     if (nextIndex() < 0) return toast("This is the last one left");
@@ -970,7 +1033,7 @@ const ACT = {
   openDay: (d) => { ui.planOpen = +d.i; ui.planDay = +d.i; window.scrollTo(0, 0); render(); },
   closeDay: () => { ui.planOpen = null; render(); },
   startDay: (d) => { S.next = +d.i; save(); ACT.start(); },
-  previewDay: (d) => { const day = S.plan[+d.i]; openSheet(`<h2>${esc(day.name)}</h2><p class="muted">${esc(focusOf(day))} · ~${minutesOf(day)} min</p><ul class="plain">${day.items.map((it) => `<li><span>${esc(EX(it.ex).name)}</span><span class="muted">${it.sets} × ${it.min}–${it.max}</span></li>`).join("")}</ul><button class="btn filled wide" data-a="start">Start ${esc(day.name)}</button>`); },
+  previewDay: (d) => { const day = S.plan[+d.i]; openSheet(`<h2>${esc(day.name)}</h2><p class="muted">${esc(focusOf(day))} · ~${minutesOf(day)} min</p><ul class="plain">${day.items.map((it) => `<li><span class="grow">${esc(EX(it.ex).name)}</span><span class="muted">${it.sets} × ${it.min}–${it.max}</span><button class="cam-btn" data-a="practiceForm" data-ex="${it.ex}" aria-label="Check form on ${esc(EX(it.ex).name)}">${CAM}</button></li>`).join("")}</ul><button class="btn filled wide" data-a="start">Start ${esc(day.name)}</button>`); },
   mv: (d) => {
     const items = S.plan[ui.planDay].items, i = +d.i, j = i + +d.d;
     if (j < 0 || j >= items.length) return;
@@ -1064,6 +1127,8 @@ document.addEventListener("input", (e) => {
   const k = e.target.dataset?.in;
   if (!S.cur || (k !== "w" && k !== "r")) return;
   curItem()[k] = num(e.target.value);
+  const pl = $("#plates");
+  if (pl && k === "w") { const w = num(e.target.value); pl.textContent = w ? plates(w) : ""; }
 });
 document.addEventListener("focusin", (e) => { if (e.target.matches("input[inputmode]")) setTimeout(() => e.target.select?.(), 0); });
 
